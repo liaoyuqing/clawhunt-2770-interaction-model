@@ -1,0 +1,27 @@
+# command: python scripts/explain_recent.py
+# database url: postgresql+psycopg://***@***/***
+
+$ python scripts/explain_recent.py
+total interactions: 10000
+rows for the explained company: 2000
+index under test: ix_crm_interaction_org_company_occurred_at
+
+SQL:
+SELECT id, org_id, company_id, contact_id, type, occurred_at, duration_minutes, summary, next_action, next_action_due, source, owner_user_id, created_at, updated_at FROM crm_interaction WHERE org_id = '00d547cc-66e5-52f8-a106-432279fa7a74'::uuid AND company_id = 'b5a9984a-3625-5a90-8f3b-88d2ead91b64'::uuid AND deleted_at IS NULL ORDER BY occurred_at DESC LIMIT 20
+
+PLAN:
+Limit  (cost=0.29..6.83 rows=20 width=204) (actual time=0.023..0.029 rows=20 loops=1)
+  Buffers: shared hit=3
+  ->  Index Scan using ix_crm_interaction_org_company_occurred_at on crm_interaction  (cost=0.29..655.10 rows=2000 width=204) (actual time=0.022..0.027 rows=20 loops=1)
+        Index Cond: ((org_id = '00d547cc-66e5-52f8-a106-432279fa7a74'::uuid) AND (company_id = 'b5a9984a-3625-5a90-8f3b-88d2ead91b64'::uuid))
+        Filter: (deleted_at IS NULL)
+        Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=43
+Planning Time: 0.185 ms
+Execution Time: 0.051 ms
+
+returned rows: 20
+RESULT: OK - plan uses ix_crm_interaction_org_company_occurred_at
+$ exit code: 0
+

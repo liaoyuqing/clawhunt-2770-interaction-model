@@ -1,0 +1,12 @@
+# command: python -m alembic upgrade head on an empty database
+# database url: postgresql+psycopg://***@***/***
+
+$ python -m alembic upgrade head
+
+--- stderr ---
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, crm_company and crm_contact interface stubs
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, crm_interaction table, constraints and indexes
+$ exit code: 0
+

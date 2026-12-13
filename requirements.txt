@@ -1,0 +1,8 @@
+# Runtime dependencies of the crm_interaction model and its migration.
+# Versions below are the ones the published test run used.
+SQLAlchemy==2.0.36
+alembic==1.14.0
+psycopg[binary]==3.2.3
+
+# Test-only
+pytest==8.3.4

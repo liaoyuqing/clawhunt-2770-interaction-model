@@ -1,0 +1,35 @@
+# command: python scripts/schema_report.py
+# database url: postgresql+psycopg://***@***/***
+
+$ python scripts/schema_report.py
+server: 16.16
+database: p2770_delivery
+schema: public
+pg_trgm: 1.6
+search_path: "$user", public
+
+tables: alembic_version, crm_company, crm_contact, crm_interaction
+
+crm_interaction columns: 20
+
+indexes:
+  CREATE INDEX ix_crm_interaction_org_company_occurred_at ON public.crm_interaction USING btree (org_id, company_id, occurred_at DESC)
+  CREATE INDEX ix_crm_interaction_org_contact_occurred_at ON public.crm_interaction USING btree (org_id, contact_id, occurred_at DESC)
+  CREATE INDEX ix_crm_interaction_org_owner_occurred_at ON public.crm_interaction USING btree (org_id, owner_user_id, occurred_at DESC)
+  CREATE INDEX ix_crm_interaction_summary_trgm ON public.crm_interaction USING gin (summary gin_trgm_ops)
+  CREATE UNIQUE INDEX pk_crm_interaction ON public.crm_interaction USING btree (id)
+
+constraints:
+  ck_crm_interaction_duration_minutes: CHECK (((duration_minutes >= 0) AND (duration_minutes <= 1440)))
+  ck_crm_interaction_source: CHECK (((source)::text = ANY ((ARRAY['manual'::character varying, 'import'::character varying, 'system'::character varying])::text[])))
+  ck_crm_interaction_summary_length: CHECK (((char_length(summary) >= 1) AND (char_length(summary) <= 5000)))
+  ck_crm_interaction_type: CHECK (((type)::text = ANY ((ARRAY['visit'::character varying, 'call'::character varying, 'wechat'::character varying, 'meeting'::character varying, 'event'::character varying, 'email'::character varying, 'other'::character varying])::text[])))
+  fk_crm_interaction_company_id: FOREIGN KEY (company_id) REFERENCES crm_company(id) ON DELETE RESTRICT
+  fk_crm_interaction_contact_id: FOREIGN KEY (contact_id) REFERENCES crm_contact(id) ON DELETE SET NULL
+  fk_crm_interaction_merged_into_id: FOREIGN KEY (merged_into_id) REFERENCES crm_interaction(id) ON DELETE SET NULL
+  pk_crm_interaction: PRIMARY KEY (id)
+
+crm_interaction rows: 0
+crm_interaction total size: 56 kB
+$ exit code: 0
+

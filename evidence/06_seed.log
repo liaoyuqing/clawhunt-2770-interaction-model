@@ -1,0 +1,12 @@
+# command: python scripts/seed_demo.py --rows 10000
+# database url: postgresql+psycopg://***@***/***
+
+$ python scripts/seed_demo.py --rows 10000
+rows inserted: 10000
+hot company rows: 2000
+companies: 40 contacts: 120
+table size: 10128 kB
+demo org_id: 00d547cc-66e5-52f8-a106-432279fa7a74
+demo hot company_id: b5a9984a-3625-5a90-8f3b-88d2ead91b64
+$ exit code: 0
+

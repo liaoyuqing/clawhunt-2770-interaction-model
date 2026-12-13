@@ -1,0 +1,45 @@
+# command: python -m pytest -v
+# database url: postgresql+psycopg://***@***/***
+
+$ python -m pytest -v --no-header -p no:cacheprovider -p no:randomly
+============================= test session starts =============================
+collecting ... collected 30 items
+
+tests/test_interaction_constraints.py::test_valid_row_is_accepted PASSED [  3%]
+tests/test_interaction_constraints.py::test_duration_out_of_range_is_rejected[1441-ck_crm_interaction_duration_minutes] PASSED [  6%]
+tests/test_interaction_constraints.py::test_duration_out_of_range_is_rejected[-1-ck_crm_interaction_duration_minutes] PASSED [ 10%]
+tests/test_interaction_constraints.py::test_duration_out_of_range_is_rejected[144000-ck_crm_interaction_duration_minutes] PASSED [ 13%]
+tests/test_interaction_constraints.py::test_duration_boundary_values_are_accepted[0] PASSED [ 16%]
+tests/test_interaction_constraints.py::test_duration_boundary_values_are_accepted[1440] PASSED [ 20%]
+tests/test_interaction_constraints.py::test_null_duration_is_accepted PASSED [ 23%]
+tests/test_interaction_constraints.py::test_summary_out_of_range_is_rejected[empty-string] PASSED [ 26%]
+tests/test_interaction_constraints.py::test_summary_out_of_range_is_rejected[len-5001] PASSED [ 30%]
+tests/test_interaction_constraints.py::test_summary_out_of_range_is_rejected[len-5005] PASSED [ 33%]
+tests/test_interaction_constraints.py::test_summary_boundary_lengths_are_accepted[1] PASSED [ 36%]
+tests/test_interaction_constraints.py::test_summary_boundary_lengths_are_accepted[5000] PASSED [ 40%]
+tests/test_interaction_constraints.py::test_null_summary_is_rejected PASSED [ 43%]
+tests/test_interaction_constraints.py::test_unknown_enum_values_are_rejected[type-fax-ck_crm_interaction_type] PASSED [ 46%]
+tests/test_interaction_constraints.py::test_unknown_enum_values_are_rejected[source-api-ck_crm_interaction_source] PASSED [ 50%]
+tests/test_interaction_constraints.py::test_source_defaults_to_manual PASSED [ 53%]
+tests/test_interaction_constraints.py::test_company_foreign_key_is_enforced PASSED [ 56%]
+tests/test_interaction_constraints.py::test_contact_foreign_key_is_enforced PASSED [ 60%]
+tests/test_interaction_constraints.py::test_merged_into_self_reference_is_enforced PASSED [ 63%]
+tests/test_interaction_constraints.py::test_lead_and_opportunity_columns_hold_ids_without_foreign_keys PASSED [ 66%]
+tests/test_interaction_repo.py::test_list_recent_returns_the_newest_rows_of_one_company PASSED [ 70%]
+tests/test_interaction_repo.py::test_list_recent_skips_soft_deleted_rows PASSED [ 73%]
+tests/test_interaction_repo.py::test_other_tenant_sees_nothing PASSED    [ 76%]
+tests/test_migration_roundtrip.py::test_upgrade_downgrade_upgrade_round_trip PASSED [ 80%]
+tests/test_schema_catalog.py::test_column_types_nullability_and_defaults PASSED [ 83%]
+tests/test_schema_catalog.py::test_check_constraints_are_installed PASSED [ 86%]
+tests/test_schema_catalog.py::test_foreign_keys_and_delete_actions PASSED [ 90%]
+tests/test_schema_catalog.py::test_indexes_match_the_query_shapes PASSED [ 93%]
+tests/test_schema_catalog.py::test_primary_key_is_the_uuid_id PASSED     [ 96%]
+tests/test_schema_catalog.py::test_trgm_extension_is_available PASSED    [100%]
+
+============================= 30 passed in 55.94s =============================
+--- stderr ---
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+$ exit code: 0
+

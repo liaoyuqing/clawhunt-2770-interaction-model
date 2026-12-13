@@ -1,0 +1,16 @@
+# command: python --version; interpreter package versions
+# database url: postgresql+psycopg://***@***/***
+
+$ python --version
+Python 3.11.9
+$ exit code: 0
+
+$ python -c import importlib.metadata as m
+for n in ("SQLAlchemy", "alembic", "psycopg", "pytest"):
+    print(n + "=" + m.version(n))
+SQLAlchemy=2.0.36
+alembic=1.14.0
+psycopg=3.2.3
+pytest=8.3.4
+$ exit code: 0
+
